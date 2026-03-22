@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<title>Kéo Búa Bao</title>
+
+<style>
+    body{
+        font-family: Arial;
+        text-align:center;
+        background:#f2f2f2;
+    }
+
+    h1{
+        color:#333;
+    }
+
+    button{
+        font-size:20px;
+        padding:15px 25px;
+        margin:10px;
+        border:none;
+        border-radius:10px;
+        cursor:pointer;
+        background:#4CAF50;
+        color:white;
+        transition:0.3s;
+    }
+
+    button:hover{
+        background:#45a049;
+        transform:scale(1.1);
+    }
+
+    #result{
+        margin-top:20px;
+        font-size:22px;
+        font-weight:bold;
+    }
+</style>
+</head>
+
+<body>
+
+<h1>🎮 Trò chơi Kéo - Búa - Bao</h1>
+
+<p>Chọn nước đi của bạn:</p>
+
+<button onclick="play('keo')">✌️ Kéo</button>
+<button onclick="play('bua')">👊 Búa</button>
+<button onclick="play('bao')">✋ Bao</button>
+
+<div id="result"></div>
+
+<script>
+function play(player){
+    const choices = ["keo","bua","bao"];
+    const computer = choices[Math.floor(Math.random()*3)];
+
+    let result = "";
+
+    if(player === computer){
+        result = "🤝 Hòa!";
+    }
+    else if(
+        (player==="keo" && computer==="bao") ||
+        (player==="bua" && computer==="keo") ||
+        (player==="bao" && computer==="bua")
+    ){
+        result = "🎉 Bạn thắng!";
+    }
+    else{
+        result = "💻 Máy thắng!";
+    }
+
+    document.getElementById("result").innerHTML =
+        `Bạn chọn: <b>${player}</b><br>
+         Máy chọn: <b>${computer}</b><br><br>
+         ${result}`;
+}
+</script>
+
+</body>
+</html>
